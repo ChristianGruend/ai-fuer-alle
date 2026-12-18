@@ -20,12 +20,13 @@
 
 ## 3. Woran man es erkennt (10 Min)
 
-- **Hände und Finger:** zu viele, zu wenige, verdreht
-- **Schrift im Bild:** Schilder, Plakate, Etiketten verwaschen oder Fantasiebuchstaben
-- **Haut:** zu glatt, wie aus Plastik
-- **Hintergrund:** Dinge, die ineinander verschwimmen
-- **Profil:** Seite erst ein paar Wochen alt, viele Likes, nur rührende Geschichten
+- **Kernbotschaft:** Mit dem Auge allein klappt es oft nicht mehr. Die alten Merkmale (krumme Finger, Kauderwelsch-Schrift, Plastikhaut, verschwommener Hintergrund) gibt es bei aktuellen Bildern kaum noch. Also auf das Drumherum achten.
+- **Zu perfekt:** hyperrealistisch, Licht wie im Werbeprospekt, jeder Moment wie gemalt
+- **Profil:** Seite erst ein paar Wochen alt, oft umbenannt, viele Likes, nur rührende Geschichten
 - **Gefühl:** Wenn ein Bild sofort Mitleid oder Wut auslöst, erst mal stutzig werden
+- **Gegenprobe:** Bildersuche (Google Lens), seriöse Nachrichten
+- **Kennzeichnung:** „KI-Info“ bei Facebook/Instagram, fehlt aber oft
+- **Regel:** Im Zweifel nicht teilen, nicht liken, nicht spenden
 
 ## 4. Der neue Enkeltrick (15 Min)
 

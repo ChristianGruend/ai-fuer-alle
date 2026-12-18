@@ -66,10 +66,17 @@
   /* Merkmale */
   .merkmale { display: grid; gap: 14px; grid-template-columns: 1fr; }
   @media (min-width: 640px) { .merkmale { grid-template-columns: 1fr 1fr; } .merkmale .breit { grid-column: 1 / -1; } }
-  .merkmal { display: flex; gap: 16px; align-items: center; background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--schatten); }
+  .merkmal { display: flex; gap: 16px; align-items: flex-start; background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--schatten); }
   .icon { flex: 0 0 56px; height: 56px; border-radius: 16px; background: var(--rot-hell); display: flex; align-items: center; justify-content: center; }
   .icon svg { width: 30px; height: 30px; }
   .merkmal p { font-size: 19px; line-height: 1.4; }
+
+  .merkmal p b { display: block; color: var(--text); }
+  .merkmal p { color: var(--grau); }
+  .merkmal.gut { background: #eef7f0; border-color: #cfe6d6; }
+  .merkmal.gut .icon { background: #d6eedd; }
+  .raten-txt { text-align: center; margin-top: 26px; font-weight: 700; font-size: 20px; color: #fff; }
+  .raten-txt small { font-weight: 400; font-size: 17px; color: #c9d4e4; }
 
   /* Tipp */
   .tipp { display: flex; gap: 20px; align-items: flex-start; background: var(--blau); color: #fff; border-radius: var(--radius); padding: 26px; box-shadow: var(--schatten); }
@@ -118,16 +125,16 @@
         Kontakt aufnehmen
       </a>
     </div>
-    <div class="raten" aria-hidden="true">
+    <div class="raten-box" aria-hidden="true"><div class="raten">
       <div class="foto">
         <svg viewBox="0 0 120 100"><rect width="120" height="100" fill="#cfe3f3"/><circle cx="92" cy="24" r="12" fill="#f4c46b"/><path d="M0 78 L34 46 L58 66 L80 50 L120 80 V100 H0Z" fill="#6c9a6a"/><path d="M0 88 L40 70 L120 92 V100 H0Z" fill="#4f7d4e"/></svg>
         <span class="ja">Echt?</span>
       </div>
       <div class="foto">
-        <svg viewBox="0 0 120 100"><rect width="120" height="100" fill="#f3e3d6"/><g fill="#e0b394" stroke="#b9876a" stroke-width="2"><rect x="38" y="52" width="48" height="40" rx="12"/><rect x="36" y="22" width="8" height="38" rx="4"/><rect x="46" y="16" width="8" height="42" rx="4"/><rect x="56" y="14" width="8" height="44" rx="4"/><rect x="66" y="16" width="8" height="42" rx="4"/><rect x="76" y="22" width="8" height="38" rx="4"/><rect x="88" y="34" width="8" height="30" rx="4" transform="rotate(20 92 49)"/></g><text x="6" y="12" font-size="10" font-family="Arial" font-weight="700" fill="#d9473c">6 Finger?</text></svg>
+        <svg viewBox="0 0 120 100"><rect width="120" height="100" fill="#cfe3f3"/><circle cx="92" cy="24" r="12" fill="#f4c46b"/><path d="M0 78 L34 46 L58 66 L80 50 L120 80 V100 H0Z" fill="#6c9a6a"/><path d="M0 88 L40 70 L120 92 V100 H0Z" fill="#4f7d4e"/></svg>
         <span class="nein">KI?</span>
       </div>
-    </div>
+    </div><p class="raten-txt">Na, welches ist echt?<br><small>Genau das ist heute das Problem.</small></p></div>
   </div>
 </header>
 
@@ -144,20 +151,22 @@
     <h2><small>Ablauf</small>So läuft der Nachmittag</h2>
     <ol class="ablauf">
       <li><span class="nr">1</span><div class="schritt"><h3>Quiz: Echt oder KI?</h3><p>Ich zeige Bilder und Videos, ihr ratet per Handzeichen. Das macht Spaß, und man lernt nebenbei.</p></div></li>
-      <li><span class="nr">2</span><div class="schritt"><h3>Woran man Fälschungen erkennt</h3><p>Ein paar einfache Merkmale, die man sich gut merken kann.</p></div></li>
+      <li><span class="nr">2</span><div class="schritt"><h3>Woran man Fälschungen erkennt</h3><p>Warum das Auge allein heute nicht mehr reicht und welche einfachen Fragen wirklich helfen.</p></div></li>
       <li><span class="nr">3</span><div class="schritt"><h3>Der neue Enkeltrick</h3><p>Wie Betrüger am Telefon wie Kind oder Enkel klingen und was man dagegen tun kann.</p></div></li>
       <li><span class="nr">4</span><div class="schritt"><h3>Fragen und Hilfe am Handy</h3><p>Bringt gern euer Handy mit. Wir schauen gemeinsam drauf.</p></div></li>
     </ol>
   </section>
 
   <section>
-    <h2><small>Zum Merken</small>Woran man ein KI-Bild oft erkennt</h2>
+    <h2><small>Zum Merken</small>Woran man ein KI-Bild heute erkennt</h2>
     <div class="merkmale">
-      <div class="merkmal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4L2.4 16a2 2 0 0 1 2.8-2.8L7 15"/></svg></div><p>Hände mit zu vielen oder verdrehten Fingern</p></div>
-      <div class="merkmal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></div><p>Schrift im Bild, die verwaschen ist oder keinen Sinn ergibt</p></div>
-      <div class="merkmal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.5 3.5 1.5 3.5-1.5 3.5-1.5"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></div><p>Haut, die zu glatt aussieht, wie aus Plastik</p></div>
-      <div class="merkmal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg></div><p>Ein Hintergrund, in dem Dinge ineinander verschwimmen</p></div>
-      <div class="merkmal breit"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></div><p>Eine Seite, die erst ein paar Wochen alt ist und nur rührende Geschichten postet</p></div>
+      <div class="merkmal breit"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/></svg></div><p><b>Mit dem Auge allein klappt es oft nicht mehr.</b> KI-Bilder sind heute so gut, dass selbst Fachleute danebenliegen. Krumme Finger oder Kauderwelsch-Schrift gibt es kaum noch. Deshalb lieber auf alles drumherum achten.</p></div>
+      <div class="merkmal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><p><b>Wer hat es gepostet?</b> Seite erst ein paar Wochen alt, oft umbenannt, nur rührende Geschichten und tausende Likes.</p></div>
+      <div class="merkmal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div><p><b>Zu perfekt, um wahr zu sein?</b> Licht wie im Werbeprospekt, alles gestochen scharf, jeder Moment wie gemalt.</p></div>
+      <div class="merkmal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></div><p><b>Drückt es auf die Tränendrüse oder macht es wütend?</b> Genau darauf zielen Fälschungen. Starkes Gefühl heißt: erst mal stutzig werden.</p></div>
+      <div class="merkmal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><p><b>Gibt es das Bild auch woanders?</b> Mit der Bildersuche (z.&nbsp;B. Google Lens) nachschauen, wo es herkommt. Berichten seriöse Nachrichten darüber?</p></div>
+      <div class="merkmal breit"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg></div><p><b>Steht „KI-Info“ oder „Mit KI erstellt“ dran?</b> Facebook und Instagram markieren manches. Oft fehlt der Hinweis aber, also kein Beweis für „echt“.</p></div>
+      <div class="merkmal breit gut"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#2f7d4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><p><b>Im Zweifel: nicht teilen, nicht liken, nicht spenden.</b> Erst prüfen oder jemanden fragen.</p></div>
     </div>
   </section>
 

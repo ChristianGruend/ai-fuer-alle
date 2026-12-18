@@ -2,11 +2,13 @@
 
 ## Gefälschte Bilder erkennen
 
-- Hände und Finger genau anschauen
-- Schrift im Bild lesen: Ist sie verwaschen oder ergibt keinen Sinn?
-- Haut zu glatt, Hintergrund verschwommen?
-- Wer hat das gepostet? Ist die Seite neu und zeigt nur rührende Geschichten?
-- Nicht sofort teilen oder „Amen“ schreiben. Erst prüfen.
+- Mit dem Auge allein klappt es oft nicht mehr. KI-Bilder sind heute fast perfekt.
+- Wer hat das gepostet? Ist die Seite neu, oft umbenannt, zeigt nur rührende Geschichten?
+- Zu perfekt, um wahr zu sein? Licht wie im Werbeprospekt, alles wie gemalt
+- Starkes Gefühl (Mitleid, Wut)? Erst mal stutzig werden
+- Bildersuche (z. B. Google Lens): Wo kommt das Bild her? Berichten seriöse Nachrichten?
+- Steht „KI-Info“ dran? Fehlt der Hinweis, ist das kein Beweis für „echt“
+- Nicht sofort teilen, liken, spenden oder „Amen“ schreiben. Erst prüfen.
 
 ## Betrug am Telefon
 
