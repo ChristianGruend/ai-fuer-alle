@@ -5,102 +5,191 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Echt oder KI? Ein Nachmittag in Großbreitenbach</title>
 <meta name="description" content="Kostenloser Nachmittag zu gefälschten Bildern und Betrugsanrufen mit nachgemachter Stimme. Von Christian Gründer aus Friedersdorf.">
+<meta name="theme-color" content="#1f3a5f">
 <style>
   :root {
-    --blau: #1f3a5f; --gelb: #f4c46b; --rot: #d9473c; --text: #1d2230;
-    --grau: #4a5160; --bg: #fbf7f1; --karte: #ffffff; --linie: #e8dfd2;
+    --blau: #1f3a5f; --blau-dunkel: #162b47; --gelb: #f4c46b; --rot: #d9473c; --rot-hell: #fdecd0;
+    --text: #1d2230; --grau: #4a5160; --bg: #fbf7f1; --karte: #ffffff; --linie: #e8dfd2;
+    --radius: 18px; --schatten: 0 1px 2px rgba(29,34,48,.06), 0 8px 24px rgba(29,34,48,.07);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Fira Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 20px; line-height: 1.55; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-  header { background: var(--blau); color: #fff; padding: 48px 0 40px; }
-  .kicker { color: var(--gelb); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; }
-  h1 { font-size: clamp(44px, 11vw, 72px); line-height: 1.02; margin-top: 12px; font-weight: 800; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Fira Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 20px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  a { color: var(--blau); }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--gelb); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 22px; }
+
+  /* Kopf */
+  header { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 100% 0%, #2c5283 0%, var(--blau) 45%, var(--blau-dunkel) 100%); color: #fff; padding: 56px 0 64px; }
+  header::after { content: ""; position: absolute; right: -80px; bottom: -120px; width: 320px; height: 320px; border-radius: 50%; border: 40px solid rgba(244,196,107,.12); }
+  .kopf { position: relative; z-index: 1; display: grid; gap: 36px; align-items: center; }
+  .kicker { display: inline-block; color: var(--blau); background: var(--gelb); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; padding: 6px 14px; border-radius: 999px; }
+  h1 { font-size: clamp(52px, 13vw, 88px); line-height: .98; margin-top: 18px; font-weight: 800; letter-spacing: -.02em; }
   h1 span { color: var(--gelb); }
-  header p { margin-top: 18px; font-size: 21px; color: #e6ecf5; }
-  .pill { display: inline-block; margin-top: 22px; background: var(--rot); color: #fff; font-weight: 700; padding: 8px 18px; border-radius: 999px; font-size: 18px; }
-  section { padding: 36px 0 4px; }
-  h2 { color: var(--blau); font-size: 28px; line-height: 1.2; margin-bottom: 16px; }
-  .karte { background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; padding: 20px 22px; margin-bottom: 14px; }
-  .karte h3 { font-size: 21px; }
-  .karte p { color: var(--grau); margin-top: 4px; }
-  .nr { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: #fdecd0; color: var(--rot); font-weight: 800; align-items: center; justify-content: center; margin-right: 10px; font-size: 18px; }
-  ul.liste { list-style: none; }
-  ul.liste li { padding: 10px 0 10px 32px; position: relative; border-bottom: 1px solid var(--linie); }
-  ul.liste li:last-child { border-bottom: 0; }
-  ul.liste li::before { content: ""; position: absolute; left: 6px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--rot); }
-  .tipp { background: var(--blau); color: #fff; border-radius: 14px; padding: 22px; }
-  .tipp b { color: var(--gelb); letter-spacing: .1em; text-transform: uppercase; font-size: 15px; display: block; margin-bottom: 6px; }
-  .faq dt { font-weight: 700; margin-top: 16px; }
-  .faq dd { color: var(--grau); }
-  .kontakt { text-align: center; padding: 40px 0 48px; }
-  .kontakt .name { font-size: 24px; font-weight: 700; }
+  .lead { margin-top: 20px; font-size: 21px; color: #e6ecf5; max-width: 34em; }
+  .fakten { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; list-style: none; }
+  .fakten li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 18px; }
+  .fakten li.rot { background: var(--rot); border-color: var(--rot); }
+  .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; background: #fff; color: var(--blau); font-weight: 800; font-size: 21px; padding: 14px 24px; border-radius: 14px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .cta svg { width: 24px; height: 24px; }
+
+  /* Bild-Raten-Grafik */
+  .raten { display: flex; gap: 14px; justify-content: center; }
+  .foto { width: 140px; background: #fff; color: var(--text); border-radius: 14px; padding: 10px 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.28); text-align: center; font-weight: 800; font-size: 18px; }
+  .foto:first-child { transform: rotate(-5deg); }
+  .foto:last-child { transform: rotate(4deg) translateY(10px); }
+  .foto svg { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 8px; }
+  .foto .ja { color: #2f7d4f; } .foto .nein { color: var(--rot); }
+
+  @media (min-width: 760px) {
+    .kopf { grid-template-columns: 1.35fr 1fr; }
+    .foto { width: 150px; }
+  }
+
+  /* Abschnitte */
+  section { padding: 52px 0 0; }
+  h2 { color: var(--blau); font-size: clamp(28px, 5vw, 34px); line-height: 1.2; margin-bottom: 20px; letter-spacing: -.01em; }
+  h2 small { display: block; color: var(--rot); font-size: 15px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800; margin-bottom: 6px; }
+
+  .ich { display: flex; gap: 22px; align-items: flex-start; background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius); padding: 24px; box-shadow: var(--schatten); }
+  .avatar { flex: 0 0 72px; width: 72px; height: 72px; border-radius: 50%; background: var(--blau); color: var(--gelb); font-weight: 800; font-size: 28px; display: flex; align-items: center; justify-content: center; }
+
+  /* Ablauf */
+  ol.ablauf { list-style: none; position: relative; }
+  ol.ablauf::before { content: ""; position: absolute; left: 25px; top: 20px; bottom: 20px; width: 3px; background: var(--linie); border-radius: 3px; }
+  ol.ablauf li { position: relative; display: flex; gap: 18px; padding: 0 0 18px; }
+  .nr { position: relative; z-index: 1; flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--rot); color: #fff; font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px var(--bg); }
+  .schritt { flex: 1; background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--schatten); }
+  .schritt h3 { font-size: 22px; line-height: 1.3; }
+  .schritt p { color: var(--grau); margin-top: 4px; }
+
+  /* Merkmale */
+  .merkmale { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .merkmale { grid-template-columns: 1fr 1fr; } .merkmale .breit { grid-column: 1 / -1; } }
+  .merkmal { display: flex; gap: 16px; align-items: center; background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--schatten); }
+  .icon { flex: 0 0 56px; height: 56px; border-radius: 16px; background: var(--rot-hell); display: flex; align-items: center; justify-content: center; }
+  .icon svg { width: 30px; height: 30px; }
+  .merkmal p { font-size: 19px; line-height: 1.4; }
+
+  /* Tipp */
+  .tipp { display: flex; gap: 20px; align-items: flex-start; background: var(--blau); color: #fff; border-radius: var(--radius); padding: 26px; box-shadow: var(--schatten); }
+  .tipp .icon { background: var(--gelb); }
+  .tipp b { color: var(--gelb); letter-spacing: .12em; text-transform: uppercase; font-size: 15px; display: block; margin-bottom: 6px; }
+  .tipp p { font-size: 21px; line-height: 1.5; }
+
+  /* Fragen */
+  .faq { display: grid; gap: 12px; }
+  details { background: var(--karte); border: 1px solid var(--linie); border-radius: var(--radius); box-shadow: var(--schatten); }
+  summary { cursor: pointer; list-style: none; padding: 18px 60px 18px 20px; font-weight: 700; font-size: 21px; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; background: var(--rot-hell); color: var(--rot); font-size: 24px; line-height: 32px; text-align: center; font-weight: 800; }
+  details[open] summary::after { content: "–"; }
+  details p { padding: 0 20px 18px; color: var(--grau); }
+
+  /* Kontakt */
+  .kontakt { margin: 56px 0 0; background: var(--karte); border: 1px solid var(--linie); border-radius: 24px; padding: 34px 24px; text-align: center; box-shadow: var(--schatten); }
+  .kontakt .avatar { margin: 0 auto 12px; }
+  .kontakt .name { font-size: 26px; font-weight: 800; }
   .kontakt .rolle { color: var(--grau); }
-  .btn { display: block; margin: 18px auto 0; max-width: 360px; background: var(--rot); color: #fff; text-decoration: none; font-weight: 800; font-size: 24px; padding: 16px 20px; border-radius: 14px; }
-  .btn.zwei { background: #fff; color: var(--blau); border: 2px solid var(--blau); font-size: 19px; font-weight: 700; }
-  footer { color: var(--grau); font-size: 15px; text-align: center; padding: 0 0 32px; }
+  .kontakt .hinweis { margin-top: 14px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 18px auto 0; max-width: 380px; background: var(--rot); color: #fff; text-decoration: none; font-weight: 800; font-size: 25px; padding: 18px 20px; border-radius: 16px; box-shadow: 0 6px 16px rgba(217,71,60,.3); }
+  .btn svg { width: 26px; height: 26px; flex: 0 0 auto; }
+  .btn.zwei { background: #fff; color: var(--blau); border: 2px solid var(--blau); font-size: 19px; font-weight: 700; box-shadow: none; word-break: break-all; }
+  footer { color: var(--grau); font-size: 16px; text-align: center; padding: 32px 0 40px; }
+
+  @media (max-width: 480px) { .ich { flex-direction: column; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <div class="kicker">Ein Nachmittag für euch</div>
-    <h1>Echt oder <span>KI?</span></h1>
-    <p>Auf Facebook tauchen immer mehr Bilder auf, die mit künstlicher Intelligenz gemacht sind. Und Betrüger können heute sogar Stimmen nachmachen. An diesem Nachmittag schauen wir uns zusammen an, wie man das erkennt und wie man sich schützt.</p>
-    <span class="pill">Kostenlos · etwa 1 Stunde</span>
+  <div class="wrap kopf">
+    <div>
+      <span class="kicker">Ein Nachmittag für euch</span>
+      <h1>Echt oder <span>KI?</span></h1>
+      <p class="lead">Auf Facebook tauchen immer mehr Bilder auf, die mit künstlicher Intelligenz gemacht sind. Und Betrüger können heute sogar Stimmen nachmachen. An diesem Nachmittag schauen wir uns zusammen an, wie man das erkennt und wie man sich schützt.</p>
+      <ul class="fakten">
+        <li class="rot">Kostenlos</li>
+        <li>Etwa 1 Stunde</li>
+        <li>Ohne Vorwissen</li>
+      </ul>
+      <a class="cta" href="#kontakt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        Kontakt aufnehmen
+      </a>
+    </div>
+    <div class="raten" aria-hidden="true">
+      <div class="foto">
+        <svg viewBox="0 0 120 100"><rect width="120" height="100" fill="#cfe3f3"/><circle cx="92" cy="24" r="12" fill="#f4c46b"/><path d="M0 78 L34 46 L58 66 L80 50 L120 80 V100 H0Z" fill="#6c9a6a"/><path d="M0 88 L40 70 L120 92 V100 H0Z" fill="#4f7d4e"/></svg>
+        <span class="ja">Echt?</span>
+      </div>
+      <div class="foto">
+        <svg viewBox="0 0 120 100"><rect width="120" height="100" fill="#f3e3d6"/><g fill="#e0b394" stroke="#b9876a" stroke-width="2"><rect x="38" y="52" width="48" height="40" rx="12"/><rect x="36" y="22" width="8" height="38" rx="4"/><rect x="46" y="16" width="8" height="42" rx="4"/><rect x="56" y="14" width="8" height="44" rx="4"/><rect x="66" y="16" width="8" height="42" rx="4"/><rect x="76" y="22" width="8" height="38" rx="4"/><rect x="88" y="34" width="8" height="30" rx="4" transform="rotate(20 92 49)"/></g><text x="6" y="12" font-size="10" font-family="Arial" font-weight="700" fill="#d9473c">6 Finger?</text></svg>
+        <span class="nein">KI?</span>
+      </div>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
   <section>
-    <h2>Wer ich bin</h2>
-    <p>Ich bin Christian Gründer aus Friedersdorf. Ich arbeite mit künstlicher Intelligenz und IT-Sicherheit. Ich möchte hier vor Ort etwas zurückgeben und das, was ich jeden Tag mache, so erklären, dass es jeder versteht. Ganz ohne Technikkram.</p>
-  </section>
-
-  <section>
-    <h2>So läuft der Nachmittag</h2>
-    <div class="karte"><h3><span class="nr">1</span>Quiz: Echt oder KI?</h3><p>Ich zeige Bilder und Videos, ihr ratet per Handzeichen. Das macht Spaß, und man lernt nebenbei.</p></div>
-    <div class="karte"><h3><span class="nr">2</span>Woran man Fälschungen erkennt</h3><p>Ein paar einfache Merkmale, die man sich gut merken kann.</p></div>
-    <div class="karte"><h3><span class="nr">3</span>Der neue Enkeltrick</h3><p>Wie Betrüger am Telefon wie Kind oder Enkel klingen und was man dagegen tun kann.</p></div>
-    <div class="karte"><h3><span class="nr">4</span>Fragen und Hilfe am Handy</h3><p>Bringt gern euer Handy mit. Wir schauen gemeinsam drauf.</p></div>
-  </section>
-
-  <section>
-    <h2>Woran man ein KI-Bild oft erkennt</h2>
-    <ul class="liste">
-      <li>Hände mit zu vielen oder verdrehten Fingern</li>
-      <li>Schrift im Bild, die verwaschen ist oder keinen Sinn ergibt</li>
-      <li>Haut, die zu glatt aussieht, wie aus Plastik</li>
-      <li>Ein Hintergrund, in dem Dinge ineinander verschwimmen</li>
-      <li>Eine Seite, die erst ein paar Wochen alt ist und nur rührende Geschichten postet</li>
-    </ul>
-  </section>
-
-  <section>
-    <div class="tipp">
-      <b>Tipp schon vorab</b>
-      Macht in der Familie ein Codewort aus. Und wenn ein komischer Anruf kommt: auflegen und unter der Nummer zurückrufen, die ihr kennt.
+    <h2><small>Hallo</small>Wer ich bin</h2>
+    <div class="ich">
+      <div class="avatar" aria-hidden="true">CG</div>
+      <p>Ich bin Christian Gründer aus Friedersdorf. Ich arbeite mit künstlicher Intelligenz und IT-Sicherheit. Ich möchte hier vor Ort etwas zurückgeben und das, was ich jeden Tag mache, so erklären, dass es jeder versteht. Ganz ohne Technikkram.</p>
     </div>
   </section>
 
   <section>
-    <h2>Gut zu wissen</h2>
-    <dl class="faq">
-      <dt>Muss ich mich mit Technik auskennen?</dt>
-      <dd>Nein. Alles wird in Ruhe und verständlich erklärt.</dd>
-      <dt>Was kostet das?</dt>
-      <dd>Nichts. Der Nachmittag ist kostenlos.</dd>
-      <dt>Was soll ich mitbringen?</dt>
-      <dd>Gern euer Handy, wenn ihr Fragen dazu habt. Muss aber nicht sein.</dd>
-      <dt>Wann und wo?</dt>
-      <dd>Der Termin wird gemeinsam abgesprochen.</dd>
-    </dl>
+    <h2><small>Ablauf</small>So läuft der Nachmittag</h2>
+    <ol class="ablauf">
+      <li><span class="nr">1</span><div class="schritt"><h3>Quiz: Echt oder KI?</h3><p>Ich zeige Bilder und Videos, ihr ratet per Handzeichen. Das macht Spaß, und man lernt nebenbei.</p></div></li>
+      <li><span class="nr">2</span><div class="schritt"><h3>Woran man Fälschungen erkennt</h3><p>Ein paar einfache Merkmale, die man sich gut merken kann.</p></div></li>
+      <li><span class="nr">3</span><div class="schritt"><h3>Der neue Enkeltrick</h3><p>Wie Betrüger am Telefon wie Kind oder Enkel klingen und was man dagegen tun kann.</p></div></li>
+      <li><span class="nr">4</span><div class="schritt"><h3>Fragen und Hilfe am Handy</h3><p>Bringt gern euer Handy mit. Wir schauen gemeinsam drauf.</p></div></li>
+    </ol>
   </section>
 
-  <section class="kontakt">
+  <section>
+    <h2><small>Zum Merken</small>Woran man ein KI-Bild oft erkennt</h2>
+    <div class="merkmale">
+      <div class="merkmal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4L2.4 16a2 2 0 0 1 2.8-2.8L7 15"/></svg></div><p>Hände mit zu vielen oder verdrehten Fingern</p></div>
+      <div class="merkmal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></div><p>Schrift im Bild, die verwaschen ist oder keinen Sinn ergibt</p></div>
+      <div class="merkmal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.5 3.5 1.5 3.5-1.5 3.5-1.5"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></div><p>Haut, die zu glatt aussieht, wie aus Plastik</p></div>
+      <div class="merkmal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg></div><p>Ein Hintergrund, in dem Dinge ineinander verschwimmen</p></div>
+      <div class="merkmal breit"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9473c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></div><p>Eine Seite, die erst ein paar Wochen alt ist und nur rührende Geschichten postet</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="tipp">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a5f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+      <div>
+        <b>Tipp schon vorab</b>
+        <p>Macht in der Familie ein Codewort aus. Und wenn ein komischer Anruf kommt: auflegen und unter der Nummer zurückrufen, die ihr kennt.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><small>Fragen</small>Gut zu wissen</h2>
+    <div class="faq">
+      <details open><summary>Muss ich mich mit Technik auskennen?</summary><p>Nein. Alles wird in Ruhe und verständlich erklärt.</p></details>
+      <details open><summary>Was kostet das?</summary><p>Nichts. Der Nachmittag ist kostenlos.</p></details>
+      <details open><summary>Was soll ich mitbringen?</summary><p>Gern euer Handy, wenn ihr Fragen dazu habt. Muss aber nicht sein.</p></details>
+      <details open><summary>Wann und wo?</summary><p>Der Termin wird gemeinsam abgesprochen.</p></details>
+    </div>
+  </section>
+
+  <section id="kontakt" class="kontakt">
+    <div class="avatar" aria-hidden="true">CG</div>
     <div class="name">Christian Gründer</div>
     <div class="rolle">aus Friedersdorf</div>
-    <a class="btn" href="tel:+4916098786459">0160 98786459</a>
+    <p class="hinweis">Ruft einfach an oder schreibt mir.</p>
+    <a class="btn" href="tel:+4916098786459">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      0160 98786459
+    </a>
     <a class="btn zwei" href="mailto:vongustlson@gmail.com">vongustlson@gmail.com</a>
   </section>
 </main>
