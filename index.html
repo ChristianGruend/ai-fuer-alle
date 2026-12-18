@@ -35,7 +35,7 @@
 
   /* Bild-Raten-Grafik */
   .raten { display: flex; gap: 14px; justify-content: center; }
-  .foto { width: 140px; background: #fff; color: var(--text); border-radius: 14px; padding: 10px 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.28); text-align: center; font-weight: 800; font-size: 18px; }
+  .foto { width: 150px; background: #fff; color: var(--text); border-radius: 14px; padding: 10px 10px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.28); text-align: center; font-weight: 800; font-size: 18px; }
   .foto:first-child { transform: rotate(-5deg); }
   .foto:last-child { transform: rotate(4deg) translateY(10px); }
   .foto svg { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 8px; }
@@ -43,7 +43,7 @@
 
   @media (min-width: 760px) {
     .kopf { grid-template-columns: 1.35fr 1fr; }
-    .foto { width: 150px; }
+    .foto { width: 175px; }
   }
 
   /* Abschnitte */
@@ -80,6 +80,14 @@
   .merkmal.gut .icon { background: #d6eedd; }
   .raten-txt { text-align: center; margin-top: 26px; font-weight: 700; font-size: 20px; color: #fff; }
   .raten-txt small { font-weight: 400; font-size: 17px; color: #c9d4e4; }
+
+  .foto { margin: 0; }
+  .foto img { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 8px; }
+  .foto figcaption { color: var(--blau); }
+  .aufloesung { margin: 16px auto 0; max-width: 340px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 14px; color: #fff; box-shadow: none; }
+  .aufloesung summary { font-size: 18px; padding: 12px 52px 12px 16px; }
+  .aufloesung p { color: #e6ecf5; font-size: 17px; padding: 0 16px 14px; }
+  .aufloesung b { color: var(--gelb); }
 
   /* Tipp */
   .tipp { display: flex; gap: 20px; align-items: flex-start; background: var(--blau); color: #fff; border-radius: var(--radius); padding: 26px; box-shadow: var(--schatten); }
@@ -128,16 +136,14 @@
         Kontakt aufnehmen
       </a>
     </div>
-    <div class="raten-box" aria-hidden="true"><div class="raten">
-      <div class="foto">
-        <svg viewBox="0 0 120 100"><rect width="120" height="100" fill="#cfe3f3"/><circle cx="92" cy="24" r="12" fill="#f4c46b"/><path d="M0 78 L34 46 L58 66 L80 50 L120 80 V100 H0Z" fill="#6c9a6a"/><path d="M0 88 L40 70 L120 92 V100 H0Z" fill="#4f7d4e"/></svg>
-        <span class="ja">Echt?</span>
+    <div class="raten-box">
+      <div class="raten">
+        <figure class="foto"><img src="bilder/beispiel-a.jpg" alt="Beispielbild A: bärtiger Mann mit Kopfhörern im Bus" width="480" height="600"><figcaption>Bild A</figcaption></figure>
+        <figure class="foto"><img src="bilder/beispiel-b.jpg" alt="Beispielbild B: bärtiger Mann mit Kopfhörern im Bus" width="480" height="600"><figcaption>Bild B</figcaption></figure>
       </div>
-      <div class="foto">
-        <svg viewBox="0 0 120 100"><rect width="120" height="100" fill="#cfe3f3"/><circle cx="92" cy="24" r="12" fill="#f4c46b"/><path d="M0 78 L34 46 L58 66 L80 50 L120 80 V100 H0Z" fill="#6c9a6a"/><path d="M0 88 L40 70 L120 92 V100 H0Z" fill="#4f7d4e"/></svg>
-        <span class="nein">KI?</span>
-      </div>
-    </div><p class="raten-txt">Na, welches ist echt?<br><small>Genau das ist heute das Problem.</small></p></div>
+      <p class="raten-txt">Na, welches ist echt?<br><small>Genau das ist heute das Problem.</small></p>
+      <details class="aufloesung"><summary>Auflösung zeigen</summary><p><b>Bild B ist echt</b>, ein Selfie von mir im Bus. <b>Bild A ist komplett von einer KI erfunden</b>, diesen Mann gibt es nicht.</p></details>
+    </div>
   </div>
 </header>
 
@@ -145,7 +151,7 @@
   <section>
     <h2><small>Hallo</small>Wer ich bin</h2>
     <div class="ich">
-      <img class="avatar foto-ich" src="bilder/christian.jpg?v=2" alt="Christian Gründer" width="150" height="150">
+      <img class="avatar foto-ich" src="bilder/christian.jpg?v=3" alt="Christian Gründer" width="150" height="150">
       <p>Ich bin Christian Gründer aus Friedersdorf. Ich arbeite mit künstlicher Intelligenz und IT-Sicherheit. Ich möchte hier vor Ort etwas zurückgeben und das, was ich jeden Tag mache, so erklären, dass es jeder versteht. Ganz ohne Technikkram.</p>
     </div>
   </section>
@@ -194,7 +200,7 @@
   </section>
 
   <section id="kontakt" class="kontakt">
-    <img class="avatar foto-ich gross" src="bilder/christian.jpg?v=2" alt="Christian Gründer" width="150" height="150">
+    <img class="avatar foto-ich gross" src="bilder/christian.jpg?v=3" alt="Christian Gründer" width="150" height="150">
     <div class="name">Christian Gründer</div>
     <div class="rolle">aus Friedersdorf</div>
     <p class="hinweis">Ruft einfach an oder schreibt mir.</p>
