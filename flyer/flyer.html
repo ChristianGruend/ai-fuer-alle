@@ -24,14 +24,21 @@
   h1 span { color: #f4c46b; }
   .sub { font-size: 16pt; line-height: 1.35; margin-top: 5mm; font-weight: 400; color: #e6ecf5; max-width: 150mm; }
   .badge {
-    position: absolute; right: 16mm; top: 14mm;
-    width: 38mm; height: 38mm; border-radius: 50%;
+    position: absolute; right: 74mm; top: 7mm; z-index: 3;
+    width: 25mm; height: 25mm; border-radius: 50%;
     background: #e2574c; color: #fff;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; transform: rotate(8deg);
+    text-align: center; transform: rotate(-10deg); box-shadow: 0 1mm 3mm rgba(0,0,0,.3);
   }
-  .badge b { font-size: 19pt; font-weight: 800; line-height: 1; }
-  .badge small { font-size: 11pt; margin-top: 1.5mm; }
+  .bilder { position: absolute; right: 14mm; top: 10mm; display: flex; gap: 3mm; }
+  .bilder figure { margin: 0; width: 29mm; background: #fff; border-radius: 2mm; padding: 1.6mm 1.6mm 1.2mm; box-shadow: 0 1.5mm 4mm rgba(0,0,0,.35); text-align: center; }
+  .bilder figure:first-child { transform: rotate(-5deg); }
+  .bilder figure:last-child { transform: rotate(4deg) translateY(2mm); }
+  .bilder img { display: block; width: 100%; height: 36mm; object-fit: cover; border-radius: 1mm; }
+  .bilder figcaption { font-size: 10pt; font-weight: 800; color: #1f3a5f; margin-top: 1mm; }
+  .bilder-frage { position: absolute; right: 14mm; top: 56mm; width: 61mm; text-align: center; font-size: 11pt; font-weight: 700; color: #f4c46b; }
+  .badge b { font-size: 12.5pt; font-weight: 800; line-height: 1; }
+  .badge small { font-size: 8pt; margin-top: 1mm; }
 
   .body { padding: 9mm 18mm 0; flex: 1; }
   h2 { font-size: 20pt; font-weight: 700; color: #1f3a5f; margin-bottom: 5mm; }
@@ -81,6 +88,8 @@
     <h1>Echt<br>oder <span>KI?</span></h1>
     <p class="sub">Gefälschte Bilder auf Facebook und Betrüger mit nachgemachter Stimme: So erkennt ihr die Tricks und schützt euch und eure Familie.</p>
     <div class="badge"><b>kostenlos</b><small>ca. 1 Stunde</small></div>
+    <div class="bilder"><figure><img src="../bilder/beispiel-a.jpg" alt=""><figcaption>Bild A</figcaption></figure><figure><img src="../bilder/beispiel-b.jpg" alt=""><figcaption>Bild B</figcaption></figure></div>
+    <div class="bilder-frage">Na, welches ist echt?</div>
   </div>
 
   <div class="body">
